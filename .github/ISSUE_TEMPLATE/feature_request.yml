@@ -1,0 +1,24 @@
+name: Feature request
+description: A change that stays inside the zero-dependency local CLI.
+title: "[feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What page, file, or command is hard to use today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope check
+      description: Explain how this stays a local command or a fetchkit function, with zero external Go modules. Headless browsers, new dependencies, databases, and hosted backends are out of scope.
+    validations:
+      required: true

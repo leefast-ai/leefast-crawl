@@ -1,0 +1,7 @@
+/leefast-crawl
+*.exe
+*.test
+*.out
+/bin/
+/dist/
+.DS_Store

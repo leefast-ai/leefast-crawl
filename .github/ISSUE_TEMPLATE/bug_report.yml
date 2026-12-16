@@ -1,0 +1,38 @@
+name: Bug report
+description: A page turned into the wrong Markdown, or a fetch was blocked incorrectly.
+title: "[bug] "
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      description: Public URL that reproduces the bug. Leave blank if a snippet is enough.
+    validations:
+      required: false
+  - type: textarea
+    id: html
+    attributes:
+      label: HTML snippet
+      description: The smallest HTML that reproduces the bug.
+      placeholder: "<h1>Title</h1><table><tr><td>Cell</td></tr></table>"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Markdown
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Markdown or error
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: leefast-crawl version
+      description: Output of `leefast-crawl version`.
+    validations:
+      required: true

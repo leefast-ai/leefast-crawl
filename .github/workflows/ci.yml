@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: Vet
+        run: go vet ./...
+      - name: Test
+        run: go test -race -count=1 ./...
+      - name: Build
+        run: go build ./...
+      - name: Zero external dependencies
+        run: |
+          set -euo pipefail
+          if grep -nE '^(require|replace)([[:space:]]|$)' go.mod; then
+            echo "go.mod must not require or replace modules"
+            exit 1
+          fi
+          mods="$(go list -m all)"
+          if [ "$mods" != "github.com/leefast-ai/leefast-crawl" ]; then
+            echo "unexpected modules: $mods"
+            exit 1
+          fi
