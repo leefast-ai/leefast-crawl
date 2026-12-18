@@ -31,4 +31,4 @@ These changes will be closed:
 - A database or a SaaS backend inside this repository
 - Features that drop the local, zero-dependency design
 
-Hosted crawling, dynamic rendering, and team quotas live at [Leefast Crawl Cloud](https://crawl.leefast.com). This repository stays the local CLI and the `fetchkit` library.
+This repository is 100% MIT open-source software focused on the local CLI and the `fetchkit` Go library. Looking for AI-native multi-platform social publishing? Check out [Leefast Post](https://post.leefast.com) by [Leefast](https://leefast.com).

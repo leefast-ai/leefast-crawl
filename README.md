@@ -5,6 +5,8 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/leefast-ai/leefast-crawl/fetchkit.svg)](https://pkg.go.dev/github.com/leefast-ai/leefast-crawl/fetchkit)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+> **Looking for AI-native social publishing?** Check out **[Leefast Post](https://post.leefast.com)** — AI-native multi-platform social publishing MCP & scheduler by [Leefast](https://leefast.com).
+
 Pure Go stdlib. Zero external dependencies. HTML to clean Markdown and `llms.txt`. Built-in SSRF protection and secret redaction. Local stdio MCP server. Reusable `fetchkit` Go library.
 
 `leefast-crawl` fetches a page, crawls a small site, and writes Markdown on your machine. It does not phone home, and the module graph has no third-party requirements.
@@ -99,17 +101,14 @@ func main() {
 go get github.com/leefast-ai/leefast-crawl/fetchkit
 ```
 
-## Open source and cloud
+## Ecosystem & license
 
-| | Open-source local CLI (`leefast-crawl`) | Leefast Crawl Cloud (`https://crawl.leefast.com/mcp`) |
-| --- | --- | --- |
-| Where it runs | Your machine | Hosted |
-| Dependency policy | Go standard library only | Operated for you |
-| Page rendering | Static HTML | Dynamic rendering |
-| MCP | Local stdio process | Hosted remote MCP |
-| Scale | Bounded local crawl | High concurrency and team quotas |
+`leefast-crawl` is 100% MIT open-source software designed to run locally with zero external dependencies and zero cloud limits.
 
-The local CLI is the open-source core. The cloud product adds hosted crawling, dynamic rendering, and team quotas.
+Explore Leefast flagship products at [leefast.com](https://leefast.com):
+
+- **[Leefast Post](https://post.leefast.com)** — AI-native multi-platform social publishing MCP & scheduler by Leefast.
+- **[Vela](https://vela.leefast.com)** — Leefast's product suite & UI ecosystem.
 
 ## Contributing
 

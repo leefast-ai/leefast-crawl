@@ -140,59 +140,10 @@ func (rt *cliRuntime) cmdLLMs(ctx context.Context, args []string) int {
 			return 1
 		}
 	}
-	if err := os.WriteFile(*outPath, []byte(renderLLMsTxt(sum)), 0o644); err != nil {
+	if err := os.WriteFile(*outPath, []byte(crawler.RenderLLMsTxt(sum)), 0o644); err != nil {
 		fmt.Fprintf(rt.stderr, "write %s: %v\n", *outPath, err)
 		return 1
 	}
 	fmt.Fprintf(rt.stdout, "Wrote %s (%d pages)\n", *outPath, sum.PagesCompleted)
 	return 0
-}
-
-func renderLLMsTxt(sum *crawler.CrawlSummary) string {
-	title := "Documentation"
-	desc := ""
-	if len(sum.Pages) > 0 {
-		if t := oneLine(sum.Pages[0].Title, 120); t != "" {
-			title = t
-		}
-		desc = oneLine(sum.Pages[0].Description, 200)
-	}
-	var b strings.Builder
-	fmt.Fprintf(&b, "# %s\n\n", title)
-	if desc != "" {
-		fmt.Fprintf(&b, "> %s\n\n", desc)
-	}
-	b.WriteString("## Docs\n\n")
-	for _, pg := range sum.Pages {
-		if pg.Error != "" {
-			continue
-		}
-		link := pg.FinalURL
-		if link == "" {
-			link = pg.URL
-		}
-		if link == "" {
-			continue
-		}
-		label := oneLine(pg.Title, 120)
-		if label == "" {
-			label = link
-		}
-		label = strings.NewReplacer("[", "", "]", "").Replace(label)
-		blurb := oneLine(pg.Description, 180)
-		if blurb == "" {
-			blurb = fmt.Sprintf("%d words", pg.WordCount)
-		}
-		fmt.Fprintf(&b, "- [%s](%s): %s\n", label, link, blurb)
-	}
-	return b.String()
-}
-
-func oneLine(s string, max int) string {
-	s = strings.Join(strings.Fields(s), " ")
-	if max <= 0 || len([]rune(s)) <= max {
-		return s
-	}
-	runes := []rune(s)
-	return string(runes[:max])
 }
