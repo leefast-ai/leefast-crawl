@@ -1,5 +1,7 @@
 # leefast-crawl
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-leefast-ai-leefast-crawl-c159085d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-leefast-ai-leefast-crawl-c159085d)
+
 [![CI](https://github.com/leefast-ai/leefast-crawl/actions/workflows/ci.yml/badge.svg)](https://github.com/leefast-ai/leefast-crawl/actions/workflows/ci.yml)
 [![Latest Release](https://img.shields.io/github/v/release/leefast-ai/leefast-crawl)](https://github.com/leefast-ai/leefast-crawl/releases)
 [![Go Reference](https://pkg.go.dev/badge/github.com/leefast-ai/leefast-crawl/fetchkit.svg)](https://pkg.go.dev/github.com/leefast-ai/leefast-crawl/fetchkit)
